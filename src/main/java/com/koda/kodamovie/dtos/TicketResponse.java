@@ -9,11 +9,11 @@ public record TicketResponse(
         String name,
         BigDecimal price,
         int availableStock) {
-    public static TicketResponse from(Tickets product) {
+    public static TicketResponse from(Tickets ticket) {
         return new TicketResponse(
-                product.id(),
-                product.eventName(),
-                product.price(),
-                product.availableStock());
-    }
-}
+                ticket.id(),
+                ticket.eventName(),
+                ticket.price(),
+                ticket.availableStock());
+    };
+};

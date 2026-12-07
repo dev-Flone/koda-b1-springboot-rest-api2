@@ -9,9 +9,18 @@ import com.koda.kodamovie.models.Tickets;
 
 @Repository
 public interface TicketRepository {
-    Optional<Tickets> findById(long id);
 
     List<Tickets> findAll();
 
+    Optional<Tickets> findById(long id);
+
+    List<Tickets> findAfter(long afterId, int limit);
+
     Tickets save(Tickets ticket);
+
+    boolean insertIfAbsent(Tickets ticket);
+
+    Optional<Tickets> update(Tickets ticket);
+
+    boolean deleteById(long id);
 }
