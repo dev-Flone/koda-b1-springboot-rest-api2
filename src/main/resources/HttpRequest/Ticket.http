@@ -23,7 +23,7 @@ Content-Type: application/json
 GET {{baseUrl}}/tickets
 
 ### 3. Ambil tiket setelah ID tertentu dengan batas jumlah item
-GET {{baseUrl}}/tickets?afterId=1
+GET {{baseUrl}}/tickets?afterId=10
 
 ### 4. Ambil halaman berikutnya menggunakan nextCursor dari respons sebelumnya
 GET {{baseUrl}}/tickets?afterId=3&limit=5

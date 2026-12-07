@@ -1,0 +1,26 @@
+package com.koda.kodamovie.config;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.boot.ApplicationRunner;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+import com.koda.kodamovie.Ticket.configs.TicketProperties;
+
+@Configuration(proxyBeanMethods = false)
+@Profile("dev")
+public class DevelopmentConfiguration {
+    private static final Logger log = LoggerFactory.getLogger(DevelopmentConfiguration.class);
+
+    @Bean
+    public ApplicationRunner developmentStratupLogger(TicketProperties properties) {
+        return args -> {
+            log.info("Development environment is active");
+
+            log.info("Ticket configuration: minPrice={}, maxPageSize={}", properties.minPrice(),
+                    properties.maxPageSize());
+        };
+    }
+}

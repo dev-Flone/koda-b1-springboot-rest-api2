@@ -1,27 +1,29 @@
-package com.koda.kodamovie.services;
+package com.koda.kodamovie.Ticket.services;
 
 import java.util.List;
 
 import org.springframework.stereotype.Service;
 
-import com.koda.kodamovie.dtos.CreateTicketRequest;
-import com.koda.kodamovie.dtos.TicketPageResponse;
-import com.koda.kodamovie.dtos.TicketResponse;
-import com.koda.kodamovie.dtos.UpdateTicketRequest;
-import com.koda.kodamovie.exceptions.ResourceNotFoundException;
-import com.koda.kodamovie.models.Tickets;
-import com.koda.kodamovie.repositories.TicketRepository;
+import com.koda.kodamovie.Ticket.configs.TicketProperties;
+import com.koda.kodamovie.Ticket.dtos.CreateTicketRequest;
+import com.koda.kodamovie.Ticket.dtos.TicketPageResponse;
+import com.koda.kodamovie.Ticket.dtos.TicketResponse;
+import com.koda.kodamovie.Ticket.dtos.UpdateTicketRequest;
+import com.koda.kodamovie.Ticket.exceptions.ResourceNotFoundException;
+import com.koda.kodamovie.Ticket.models.Tickets;
+import com.koda.kodamovie.Ticket.repositories.TicketRepository;
+
+import lombok.RequiredArgsConstructor;
 
 @Service
+@RequiredArgsConstructor
 public class TicketService {
+
     private static final int DEFAULT_LIMIT = 10;
     private static final int MAX_LIMIT = 100;
 
     private final TicketRepository repository;
-
-    public TicketService(TicketRepository repository) {
-        this.repository = repository;
-    }
+    private final TicketProperties properties;
 
     // Find By Id
     public TicketResponse findById(long id) {
@@ -68,6 +70,7 @@ public class TicketService {
             throw new ResourceNotFoundException("Ticket not found with ID: " + id);
     }
 
+    // Pagination
     public TicketPageResponse<TicketResponse> getTicketAfter(Long afterId, Integer limit) {
         long cursor = (afterId == null) ? 0L : afterId;
 
@@ -105,6 +108,7 @@ public class TicketService {
     // throw new IllegalArgumentException("Available stock cannot be negative");
     // }
 
+    // Helper
     private TicketResponse toResponse(Tickets ticket) {
         return new TicketResponse(
                 ticket.id(),

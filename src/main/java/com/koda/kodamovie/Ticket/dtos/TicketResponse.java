@@ -1,8 +1,8 @@
-package com.koda.kodamovie.dtos;
+package com.koda.kodamovie.Ticket.dtos;
 
 import java.math.BigDecimal;
 
-import com.koda.kodamovie.models.Tickets;
+import com.koda.kodamovie.Ticket.models.Tickets;
 
 public record TicketResponse(
         long id,

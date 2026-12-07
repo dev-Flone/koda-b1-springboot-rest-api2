@@ -1,11 +1,11 @@
-package com.koda.kodamovie.repositories;
+package com.koda.kodamovie.Ticket.repositories;
 
 import java.util.List;
 import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 
-import com.koda.kodamovie.models.Tickets;
+import com.koda.kodamovie.Ticket.models.Tickets;
 
 @Repository
 public interface TicketRepository {

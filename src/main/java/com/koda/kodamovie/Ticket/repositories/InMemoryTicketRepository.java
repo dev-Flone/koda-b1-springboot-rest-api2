@@ -1,4 +1,4 @@
-package com.koda.kodamovie.repositories;
+package com.koda.kodamovie.Ticket.repositories;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -14,7 +14,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
-import com.koda.kodamovie.models.Tickets;
+import com.koda.kodamovie.Ticket.models.Tickets;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
@@ -36,7 +36,7 @@ public class InMemoryTicketRepository implements TicketRepository {
     }
 
     // Untuk Generate Id
-    private final AtomicLong idGenerator = new AtomicLong(4);
+    private final AtomicLong idGenerator = new AtomicLong();
 
     @PreDestroy
     public void shutdown() {
